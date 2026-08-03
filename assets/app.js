@@ -38,7 +38,10 @@
     const privacyDialog = document.getElementById("privacidade");
     if (privacyDialog) {
         document.querySelectorAll("[data-privacy-open]").forEach((btn) => {
-            btn.addEventListener("click", () => privacyDialog.showModal());
+            btn.addEventListener("click", (e) => {
+                e.preventDefault(); // o link vive dentro de um <label>: sem isso o clique marcaria o checkbox
+                privacyDialog.showModal();
+            });
         });
         privacyDialog.querySelector("[data-privacy-close]").addEventListener("click", () => privacyDialog.close());
         privacyDialog.addEventListener("click", (e) => {
@@ -84,6 +87,21 @@
 
     const form = document.querySelector("form");
     if (!form) return;
+
+    // Trava do botão: usa a validação nativa (required), então cobre os dois checkboxes
+    // e também os campos de texto. Sem JS o form continua barrado pelo próprio navegador.
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const lockHint = document.getElementById("lock-hint");
+    function syncLock() {
+        const unlocked = form.checkValidity();
+        submitBtn.disabled = !unlocked;
+        submitBtn.classList.toggle("opacity-40", !unlocked);
+        submitBtn.classList.toggle("cursor-not-allowed", !unlocked);
+        if (lockHint) lockHint.hidden = unlocked;
+    }
+    form.addEventListener("input", syncLock);
+    form.addEventListener("change", syncLock);
+    syncLock();
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -133,7 +151,7 @@
             })
             .finally(() => {
                 setTimeout(() => {
-                    btn.disabled = false;
+                    syncLock(); // depois do reset os checkboxes voltam vazios, então a trava volta
                     btn.innerHTML = originalContent;
                     btn.classList.replace("bg-grass-green", "bg-tertiary");
                 }, 2000);

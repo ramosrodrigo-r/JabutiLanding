@@ -170,20 +170,25 @@
 <label class="font-label-bold text-label-bold text-ink-green ml-2" for="field-email">E-mail</label>
 <input id="field-email" name="email" class="h-14 px-6 rounded-2xl bg-surface-container-low border-2 border-transparent focus:border-sky-blue focus:ring-0 transition-all outline-none font-body-md" placeholder="seu@email.com" type="email" autocomplete="email" required maxlength="150"/>
 </div>
-<div class="md:col-span-2 mt-6">
-<button class="w-full bg-tertiary text-on-tertiary font-button-text text-button-text py-5 rounded-2xl text-xl btn-pressable uppercase tracking-widest shadow-xl flex items-center justify-center gap-3" type="submit">
-<span class="material-symbols-outlined">download</span>
-                            BAIXAR O LIVRO GRÁTIS
-                        </button>
-<label class="flex items-start gap-3 mt-6 px-4 cursor-pointer">
+<div class="md:col-span-2 mt-6 flex flex-col gap-4">
+<label class="flex items-start gap-3 px-4 cursor-pointer">
+<input id="field-privacy" name="privacy" type="checkbox" required class="mt-1 w-5 h-5 rounded-lg border-2 border-outline-variant text-tertiary focus:ring-tertiary shrink-0"/>
+<span class="text-sm text-ink-green/70 font-body-md">
+                                Li e aceito a <button type="button" data-privacy-open class="underline font-bold hover:text-tertiary transition-colors">Política de Privacidade</button>.
+                            </span>
+</label>
+<label class="flex items-start gap-3 px-4 cursor-pointer">
 <input id="field-optin" name="optin" type="checkbox" class="mt-1 w-5 h-5 rounded-lg border-2 border-outline-variant text-tertiary focus:ring-tertiary shrink-0"/>
 <span class="text-sm text-ink-green/70 font-body-md">
                                 Quero receber novidades sobre futuros projetos culturais, educativos e sociais. <strong>Opcional</strong> — você recebe o e-book do mesmo jeito se deixar desmarcado.
                             </span>
 </label>
-<p class="text-center text-xs mt-4 text-ink-green/60 px-4">
-                            Ao baixar, você concorda com a
-                            <button type="button" data-privacy-open class="underline font-bold hover:text-tertiary transition-colors">Política de Privacidade</button>.
+<button class="w-full bg-tertiary text-on-tertiary font-button-text text-button-text py-5 rounded-2xl text-xl btn-pressable uppercase tracking-widest shadow-xl flex items-center justify-center gap-3 transition-opacity" type="submit" aria-describedby="lock-hint">
+<span class="material-symbols-outlined">download</span>
+                            BAIXAR O LIVRO GRÁTIS
+                        </button>
+<p id="lock-hint" class="text-center text-xs text-ink-green/60 px-4">
+                            Preencha os campos e aceite a Política de Privacidade para liberar o envio.
                         </p>
 </div>
 </form>
@@ -225,8 +230,8 @@
 <div class="flex flex-col gap-4 font-body-md text-ink-green/80 text-base">
 <p>A PROVAS FORTES INVESTIGAÇÃO JURÍDICA LTDA. trata os dados pessoais informados neste formulário com o objetivo de liberar gratuitamente o acesso ao e-book <em>Amanda e o Mistério do Jabuti</em>, registrar uma autorização concedida e possibilitar contato relacionado à entrega ou ao acesso ao material.</p>
 <p>Os dados solicitados nesta página são os dados do responsável adulto. Como regra, não solicitamos dados pessoais da criança para liberar o e-book.</p>
-<p>As informações fornecidas serão utilizadas apenas para as informações específicas nesta página. Caso você autorize separadamente, também poderemos utilizar seus dados para enviar comunicações sobre futuros projetos culturais, educativos e sociais.</p>
-<p>O registro para receber novidades é opcional. Isso significa que você pode receber o e-book normalmente sem autorizar comunicações futuras.</p>
+<p>As informações fornecidas serão utilizadas apenas para as finalidades específicas nesta página. Caso você autorize separadamente, também poderemos utilizar seus dados para enviar comunicações sobre futuros projetos culturais, educativos e sociais.</p>
+<p>O registro para receber novidades é opcional. Isso significa que você pode receber o e-book normalmente sem autorizar comunicações futuras. Você pode revogar essa autorização a qualquer momento pelo link de descadastro presente nos e-mails de novidades ou pelo canal de contato abaixo.</p>
 <p>Seus dados serão armazenados pelo tempo necessário para cumprir as finalidades informadas, registrar a autorização concedida, atender obrigações legais e resguardar direitos relacionados à operação.</p>
 <p>Você poderá solicitar informações sobre seus dados, atualização cadastral, revogação do consentimento para comunicações futuras e demais solicitações relacionadas à privacidade por meio do canal de contato abaixo.</p>
 <ul class="flex flex-col gap-1 pt-2 border-t border-outline-variant">

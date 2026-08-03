@@ -1,3 +1,6 @@
+// Script Properties necessárias: RESEND_API_KEY, DRIVE_FILE_ID, RESEND_AUDIENCE_ID
+var OPTIN_QUESTION = 'quero receber novidades sobre futuros projetos culturais, educativos e sociais';
+
 function onFormSubmit(e) {
   var sheet = e.range.getSheet();
   var row = e.range.getRow();
@@ -27,6 +30,16 @@ function onFormSubmit(e) {
     sheet.getRange(row, sentAtCol).setValue(new Date());
   } catch (err) {
     sheet.getRange(row, statusCol).setValue('Erro: ' + err.message);
+    return; // sem e-book entregue, não faz sentido cadastrar na lista
+  }
+
+  // Opt-in é opcional: só entra na Audience quem marcou. Falha aqui não invalida a entrega.
+  if ((normalized[OPTIN_QUESTION] || '').trim().toLowerCase() === 'sim') {
+    try {
+      addToAudience(email, name);
+    } catch (err) {
+      sheet.getRange(row, statusCol).setValue('Enviado (falha ao cadastrar na lista: ' + err.message + ')');
+    }
   }
 }
 
@@ -44,16 +57,29 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email);
 }
 
-function sendBookEmail(email, name) {
-  // Project Settings > Script Properties: RESEND_API_KEY e DRIVE_FILE_ID
-  var props = PropertiesService.getScriptProperties();
-  var apiKey = props.getProperty('RESEND_API_KEY');
+function resendFetch(path, body) {
+  var apiKey = PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY');
   if (!apiKey) throw new Error('RESEND_API_KEY não configurada nas Script Properties');
 
-  var file = DriveApp.getFileById(props.getProperty('DRIVE_FILE_ID'));
+  var res = UrlFetchApp.fetch('https://api.resend.com' + path, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + apiKey },
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true,
+  });
+
+  if (res.getResponseCode() >= 300) {
+    throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText());
+  }
+  return JSON.parse(res.getContentText());
+}
+
+function sendBookEmail(email, name) {
+  var file = DriveApp.getFileById(PropertiesService.getScriptProperties().getProperty('DRIVE_FILE_ID'));
   var greeting = name ? name.split(' ')[0] : 'tudo bem';
 
-  var payload = {
+  resendFetch('/emails', {
     from: 'Amanda e o Mistério do Jabuti <livro@SEU-DOMINIO-VERIFICADO.com>',
     to: [email],
     subject: 'Seu e-book "Amanda e o Mistério do Jabuti" chegou! 🐢🔍',
@@ -64,22 +90,25 @@ function sendBookEmail(email, name) {
       filename: 'amanda-e-o-misterio-do-jabuti.pdf',
       content: Utilities.base64Encode(file.getAs(MimeType.PDF).getBytes()),
     }],
-  };
-
-  var res = UrlFetchApp.fetch('https://api.resend.com/emails', {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { Authorization: 'Bearer ' + apiKey },
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true,
   });
-
-  if (res.getResponseCode() >= 300) {
-    throw new Error('Resend ' + res.getResponseCode() + ': ' + res.getContentText());
-  }
 }
 
-// Rode na mão pelo editor pra validar chave, domínio e anexo antes de soltar o form.
+function addToAudience(email, name) {
+  var audienceId = PropertiesService.getScriptProperties().getProperty('RESEND_AUDIENCE_ID');
+  if (!audienceId) throw new Error('RESEND_AUDIENCE_ID não configurada nas Script Properties');
+
+  var parts = name ? name.trim().split(/\s+/) : [];
+  resendFetch('/audiences/' + audienceId + '/contacts', {
+    email: email,
+    first_name: parts[0] || '',
+    last_name: parts.slice(1).join(' '),
+    unsubscribed: false,
+  });
+}
+
+// Rode na mão pelo editor pra validar chave, domínio, anexo e Audience antes de soltar o form.
 function testEnvio() {
-  sendBookEmail(Session.getActiveUser().getEmail(), 'Teste Silva');
+  var email = Session.getActiveUser().getEmail();
+  sendBookEmail(email, 'Teste Silva');
+  addToAudience(email, 'Teste Silva');
 }
