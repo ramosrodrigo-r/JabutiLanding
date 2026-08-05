@@ -1,5 +1,6 @@
-// Script Properties necessárias: RESEND_API_KEY, DRIVE_FILE_ID, RESEND_AUDIENCE_ID
+// Script Properties necessárias: RESEND_API_KEY, RESEND_AUDIENCE_ID
 var OPTIN_QUESTION = 'quero receber novidades sobre futuros projetos culturais, educativos e sociais';
+var EBOOK_URL = 'https://clubedetetivemirim.com.br/ebook.pdf';
 
 function onFormSubmit(e) {
   var sheet = e.range.getSheet();
@@ -76,20 +77,16 @@ function resendFetch(path, body) {
 }
 
 function sendBookEmail(email, name) {
-  var file = DriveApp.getFileById(PropertiesService.getScriptProperties().getProperty('DRIVE_FILE_ID'));
   var greeting = name ? name.split(' ')[0] : 'tudo bem';
 
   resendFetch('/emails', {
-    from: 'Amanda e o Mistério do Jabuti <livro@SEU-DOMINIO-VERIFICADO.com>',
+    from: 'Amanda e o Mistério do Jabuti <livro@clubedetetivemirim.com.br>',
     to: [email],
     subject: 'Seu e-book "Amanda e o Mistério do Jabuti" chegou! 🐢🔍',
     text: 'Olá, ' + greeting + '!\n\n' +
-      'Obrigado por baixar "Amanda e o Mistério do Jabuti". O livro está anexado a este e-mail em PDF.\n\n' +
-      'Boa leitura!\nEquipe Amanda e o Mistério do Jabuti',
-    attachments: [{
-      filename: 'amanda-e-o-misterio-do-jabuti.pdf',
-      content: Utilities.base64Encode(file.getAs(MimeType.PDF).getBytes()),
-    }],
+      'Obrigado por baixar "Amanda e o Mistério do Jabuti". Baixe o livro em PDF aqui:\n' +
+      EBOOK_URL + '\n\n' +
+      'Boa leitura!\nEquipe Provas Fortes',
   });
 }
 
