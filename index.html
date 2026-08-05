@@ -223,7 +223,7 @@
 <div class="bg-surface-container-lowest p-8 md:p-10 flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
 <div class="flex items-start justify-between gap-4">
 <h2 class="font-headline-section text-headline-section text-ink-green">Política Curta de Privacidade</h2>
-<button type="button" data-privacy-close class="shrink-0 text-ink-green/60 hover:text-tertiary transition-colors" aria-label="Fechar">
+<button type="button" data-close class="shrink-0 text-ink-green/60 hover:text-tertiary transition-colors" aria-label="Fechar">
 <span class="material-symbols-outlined text-3xl">close</span>
 </button>
 </div>
@@ -240,6 +240,23 @@
 <li><strong>Controladora dos dados:</strong> PROVAS FORTES INVESTIGAÇÃO JURÍDICA LTDA — CNPJ 60.949.220/0001-98</li>
 </ul>
 </div>
+</div>
+</dialog>
+<!-- Confirmação de envio -->
+<dialog id="enviado" class="p-0 rounded-3xl max-w-md w-[92vw] backdrop:bg-ink-green/60 shadow-2xl">
+<div class="bg-surface-container-lowest p-8 md:p-10 flex flex-col items-center gap-4 text-center">
+<span class="material-symbols-outlined text-grass-green text-6xl">celebration</span>
+<h2 class="font-headline-section text-headline-section text-ink-green">E-book a caminho!</h2>
+<p class="font-body-md text-ink-green/80">
+                    Enviamos o link de download para <strong id="enviado-email" class="text-ink-green break-all"></strong>.
+                </p>
+<p class="font-body-md text-ink-green/70 text-sm bg-surface-container-low rounded-2xl p-4">
+<span class="material-symbols-outlined align-middle text-base">info</span>
+                    Não chegou em alguns minutos? Confira as pastas <strong>Spam</strong> e <strong>Promoções</strong> — às vezes o detetive se esconde por lá. 🕵️‍♀️
+                </p>
+<button type="button" data-close class="mt-2 w-full bg-tertiary text-on-tertiary font-button-text text-button-text py-4 rounded-2xl btn-pressable uppercase tracking-wider">
+                    Entendi
+                </button>
 </div>
 </dialog>
 <script src="assets/app.js"></script>

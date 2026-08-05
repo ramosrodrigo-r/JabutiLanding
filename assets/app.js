@@ -34,42 +34,39 @@
         });
     });
 
-    // Política de privacidade: <dialog> nativo (Esc e clique no backdrop fecham).
-    const privacyDialog = document.getElementById("privacidade");
-    if (privacyDialog) {
-        document.querySelectorAll("[data-privacy-open]").forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-                e.preventDefault(); // o link vive dentro de um <label>: sem isso o clique marcaria o checkbox
-                privacyDialog.showModal();
-            });
+    // <dialog> nativo: Esc já fecha sozinho, aqui só o botão e o clique no backdrop.
+    document.querySelectorAll("dialog").forEach((dlg) => {
+        dlg.querySelectorAll("[data-close]").forEach((btn) => {
+            btn.addEventListener("click", () => dlg.close());
         });
-        privacyDialog.querySelector("[data-privacy-close]").addEventListener("click", () => privacyDialog.close());
-        privacyDialog.addEventListener("click", (e) => {
-            if (e.target === privacyDialog) privacyDialog.close();
+        dlg.addEventListener("click", (e) => {
+            if (e.target === dlg) dlg.close();
         });
-    }
+    });
 
-    function showToast(success) {
+    const privacyDialog = document.getElementById("privacidade");
+    document.querySelectorAll("[data-privacy-open]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault(); // o link vive dentro de um <label>: sem isso o clique marcaria o checkbox
+            privacyDialog.showModal();
+        });
+    });
+
+    // Sucesso abre o <dialog> #enviado; aqui é só o caso de erro.
+    function showErrorToast() {
         const toast = document.createElement("div");
         toast.className =
-            "fixed bottom-10 right-10 bg-white border-4 p-6 rounded-3xl shadow-2xl z-[100] transform transition-all duration-500 translate-y-20 opacity-0 flex items-center gap-4 max-w-sm" +
-            (success ? " border-grass-green" : " border-error");
-        const icon = success ? "celebration" : "error";
-        const iconColor = success ? "text-grass-green" : "text-error";
-        const title = success ? "Sucesso!" : "Ops, algo deu errado";
-        const message = success
-            ? "O mistério agora é seu. Cheque seu e-mail! 🕵️‍♀️🐢"
-            : "Não conseguimos registrar seus dados agora. Tente novamente em instantes.";
+            "fixed bottom-10 right-10 bg-white border-4 border-error p-6 rounded-3xl shadow-2xl z-[100] transform transition-all duration-500 translate-y-20 opacity-0 flex items-center gap-4 max-w-sm";
         const iconEl = document.createElement("span");
-        iconEl.className = `material-symbols-outlined ${iconColor} text-4xl`;
-        iconEl.textContent = icon;
+        iconEl.className = "material-symbols-outlined text-error text-4xl";
+        iconEl.textContent = "error";
         const textWrap = document.createElement("div");
         const titleEl = document.createElement("h4");
         titleEl.className = "font-bold text-ink-green";
-        titleEl.textContent = title;
+        titleEl.textContent = "Ops, algo deu errado";
         const msgEl = document.createElement("p");
         msgEl.className = "text-sm text-ink-green/70";
-        msgEl.textContent = message;
+        msgEl.textContent = "Não conseguimos registrar seus dados agora. Tente novamente em instantes.";
         textWrap.appendChild(titleEl);
         textWrap.appendChild(msgEl);
         toast.appendChild(iconEl);
@@ -143,11 +140,12 @@
             .then(() => {
                 btn.classList.replace("bg-tertiary", "bg-grass-green");
                 btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> PRONTINHO! ENVIADO.';
-                showToast(true);
+                document.getElementById("enviado-email").textContent = email;
+                document.getElementById("enviado").showModal();
                 form.reset();
             })
             .catch(() => {
-                showToast(false);
+                showErrorToast();
             })
             .finally(() => {
                 setTimeout(() => {
