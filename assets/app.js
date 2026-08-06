@@ -7,9 +7,7 @@
     const ENTRY_PHONE = "entry.277716684";
     const ENTRY_EMAIL = "entry.897792313";
     const FIXED_RELATION_CHOICES = ["Mãe", "Pai", "Avô/Avó"];
-    // Crie no Google Form a pergunta de opt-in e cole aqui o entry.XXXX dela.
-    // Vazio = o consentimento não é gravado na planilha (o e-book continua saindo normal).
-    const ENTRY_OPTIN = "";
+    const ENTRY_OPTIN = "entry.218527397";
 
     // Micro-interaction for form inputs
     const inputs = document.querySelectorAll("input, select");
